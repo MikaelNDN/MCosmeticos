@@ -1,13 +1,9 @@
 package com.example.catalogo.modules.catalog.model;
 
-import com.example.catalogo.modules.engagement.model.Favorito;
-import com.fasterxml.jackson.annotation.JsonIgnore; // <--- ADICIONE ESTE IMPORT
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -47,10 +43,6 @@ public class Perfume {
     @Column(nullable = false)
     private boolean ativo = true;
 
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "perfume", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Favorito> favoritos = new ArrayList<>();
 
 
     public BigDecimal getPrecoComDesconto() {

@@ -44,7 +44,6 @@ public class SecurityConfig {
 
                         // Endpoints públicos de autenticação e cadastro
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/usuarios/cadastro").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
                         // Swagger e OpenAPI Docs
