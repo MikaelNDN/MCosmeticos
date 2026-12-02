@@ -252,3 +252,10 @@
     line-height: 1.5rem !important;
   }
 }
+
+/* Animação circular na troca de tema (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
