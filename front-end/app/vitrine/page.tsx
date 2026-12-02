@@ -229,7 +229,19 @@ export default function VitrinePage() {
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+        }
+
         carregarCatalogo(termoBusca, marcaBusca);
+
+        setTimeout(() => {
+            document.getElementById("colecao")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }, 50);
     };
 
     const handleSelecionarMarca = (marca: string) => {
@@ -485,7 +497,7 @@ export default function VitrinePage() {
                 </div>
             </section>
 
-            <main className="max-w-7xl mx-auto px-6 py-12">
+            <main id="colecao" className="max-w-7xl mx-auto px-6 py-12 scroll-mt-20">
                 {loading ? (
                     <div className="flex justify-center items-center py-32 text-xs uppercase tracking-widest text-zinc-500 animate-pulse">
                         Carregando essências...
